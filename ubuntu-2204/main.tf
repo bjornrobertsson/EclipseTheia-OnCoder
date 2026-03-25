@@ -166,10 +166,8 @@ resource "coder_agent" "main" {
 
     # ---- Start Eclipse Theia on port 3000 ----
     echo "[startup] Launching Eclipse Theia …"
-    cd /opt/theia
-    node src-gen/backend/main.js /home/coder \
-      --hostname 0.0.0.0 \
-      --port 3000 &
+    cd /opt/theia/applications/browser
+    nohup node /opt/theia/applications/browser/lib/backend/main.js /home/coder --hostname 0.0.0.0 --port 3000 > /tmp/theia.log 2>&1 &
 
     echo "[startup] Both IDEs are starting …"
 

@@ -38,9 +38,17 @@ fi
 echo "=== Phase 2: Build Docker Images (multi-arch) ==="
 PLATFORMS="linux/amd64,linux/arm64"
 
+declare -A IMAGE_NAMES=(
+  ["ubuntu-2204"]="ubuntu2204"
+  ["ubuntu-2404"]="ubuntu2404"
+  ["rhel-ubi9"]="rhel-ubi9"
+  ["fedora-41"]="fedora41"
+  ["almalinux-9"]="almalinux9"
+)
+
 for template in ubuntu-2204 ubuntu-2404 rhel-ubi9 fedora-41 almalinux-9; do
   echo "--- Building $template ---"
-  image_name=$(echo "$template" | tr '-' '')
+  image_name="${IMAGE_NAMES[$template]}"
   cd "$template"
   docker buildx build --platform ${PLATFORMS} \
     -t ${REGISTRY}/coder-theia-${image_name}:${RELEASE} \

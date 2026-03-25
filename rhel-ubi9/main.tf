@@ -150,14 +150,11 @@ resource "coder_agent" "main" {
 
     # -- Start Eclipse Theia on port 3000 ----------------------------------
     echo "==> Starting Eclipse Theia on :3000"
-    if [ -d /opt/theia ]; then
-      cd /opt/theia
-      node src-gen/backend/main.js \
-        --hostname 0.0.0.0 \
-        --port 3000 \
-        /home/coder/projects 2>&1 &
+    if [ -d /opt/theia/applications/browser ]; then
+      cd /opt/theia/applications/browser
+      nohup node /opt/theia/applications/browser/lib/backend/main.js /home/coder --hostname 0.0.0.0 --port 3000 > /tmp/theia.log 2>&1 &
     else
-      echo "WARN: Theia not found at /opt/theia — skipping"
+      echo "WARN: Theia not found at /opt/theia/applications/browser — skipping"
     fi
 
     echo "==> IDE processes launched"

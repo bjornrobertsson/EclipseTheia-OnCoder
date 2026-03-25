@@ -120,12 +120,8 @@ resource "coder_agent" "main" {
 
     # ── Eclipse Theia on port 3000 ──────────────────────────────────────────
     echo "Starting Eclipse Theia on port 3000 …"
-    cd /opt/theia
-    nohup yarn theia start \
-        --hostname 127.0.0.1 \
-        --port 3000 \
-        /home/coder/workspace \
-        > /tmp/theia.log 2>&1 &
+    cd /opt/theia/applications/browser
+    nohup node /opt/theia/applications/browser/lib/backend/main.js /home/coder --hostname 0.0.0.0 --port 3000 > /tmp/theia.log 2>&1 &
     THEIA_PID=$!
     echo "Theia PID: $THEIA_PID"
 
